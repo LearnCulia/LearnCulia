@@ -6,7 +6,10 @@ const embeddingModel = genAI.getGenerativeModel({ model: "models/gemini-embeddin
 const chatModel = genAI.getGenerativeModel({ model: "models/gemini-3.8-flash" });
 
 const getEmbedding = async (text) => {
-  const result = await embeddingModel.embedContent(text);
+  const result = await embeddingModel.embedContent({
+    content: { role: "user", parts: [{ text }] },
+    outputDimensionality: 384,
+  });
   return result.embedding.values;
 };
 

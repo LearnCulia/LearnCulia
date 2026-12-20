@@ -1,7 +1,6 @@
 const express = require("express");
 const supabase = require("../supabase");
-const { getEmbedding } = require("../hf-client");
-const { chat } = require("../llama");
+const { chat, getEmbedding } = require("../gemini");
 
 const router = express.Router();
 
