@@ -5,7 +5,7 @@ const genAI = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 const getEmbedding = async (text) => {
   const result = await genAI.models.embedContent({
     model: "gemini-embedding-2",
-    content: text,
+    contents: text,
     config: { outputDimensionality: 384 },
   });
   return result.embeddings[0].values;
